@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPlants - Seller Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="seller-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="seller.html" class="logo">
+                <i class="fas fa-water"></i>
+                <span>AquaPlants - Seller</span>
+            </a>
+            
+            <div class="header-actions">
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="seller-dashboard">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" data-section="products"><i class="fas fa-box"></i> Products</a></li>
+                    <li><a href="#" data-section="categories"><i class="fas fa-tags"></i> Categories</a></li>
+                    <li><a href="#" data-section="orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="#" data-section="stock"><i class="fas fa-warehouse"></i> Stock Management</a></li>
+                    <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Products Section -->
+                <div id="productsSection" class="section active">
+                    <h2 class="page-title">Manage Products</h2>
+                    
+                    <div class="form-section">
+                        <h3>Add New Product</h3>
+                        <form id="addProductForm">
+                            <div class="form-row">
+                                <div class="form-group-full">
+                                    <label>Product Name</label>
+                                    <input type="text" id="productName" required>
+                                </div>
+                                <div class="form-group-full">
+                                    <label>Price (₹)</label>
+                                    <input type="number" id="productPrice" step="0.01" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group-full">
+                                    <label>Category</label>
+                                    <select id="productCategory" required>
+                                        <option value="">Select Category</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-full">
+                                    <label>Stock Quantity</label>
+                                    <input type="number" id="productStock" min="0" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group-full">
+                                <label>Description</label>
+                                <textarea id="productDescription" rows="4"></textarea>
+                            </div>
+                            
+                            <div class="form-group-full">
+                                <label>Product Image</label>
+                                <input type="file" id="productImage" accept="image/*" onchange="previewImage(event)">
+                                <div id="imagePreview" style="margin-top: 10px; display: none;">
+                                    <img id="previewImg" src="" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 8px; border: 2px solid var(--border-color);">
+                                    <button type="button" class="btn btn-danger" onclick="removeImage()" style="margin-top: 10px;">
+                                        <i class="fas fa-times"></i> Remove Image
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success" id="addProductBtn">
+                                <i class="fas fa-plus"></i> Add Product
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>My Products</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable">
+                                <!-- Products will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Categories Section -->
+                <div id="categoriesSection" class="section" style="display: none;">
+                    <h2 class="page-title">Manage Categories</h2>
+                    
+                    <div class="form-section">
+                        <h3>Add New Category</h3>
+                        <form id="addCategoryForm">
+                            <div class="form-group-full">
+                                <label>Category Name</label>
+                                <input type="text" id="categoryName" required>
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus"></i> Add Category
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>All Categories</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTable">
+                                <!-- Categories will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <div id="ordersSection" class="section" style="display: none;">
+                    <h2 class="page-title">Orders from Buyers</h2>
+                    
+                    <div class="form-section">
+                        <div id="ordersList">
+                            <!-- Orders will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stock Management Section -->
+                <div id="stockSection" class="section" style="display: none;">
+                    <h2 class="page-title">Stock Management</h2>
+                    
+                    <div class="form-section">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Current Stock</th>
+                                    <th>Update Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stockTable">
+                                <!-- Stock will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="seller.js"></script>
+</body>
+</html>
+
